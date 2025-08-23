@@ -31,6 +31,7 @@ pipeline  {
             steps {
                 echo " ============== Run webserer  =================="
                 sh '''
+                docker rm -f webserver || true
                 docker run -d --name=webserver --restart=always -p 80:80  ish337/test_site
                 '''
             }
